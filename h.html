@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>甜杏园 - 新鲜杏子直供</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F97316', // 温暖橙色，代表杏子
+                        secondary: '#4ADE80', // 绿色，代表自然和新鲜
+                        neutral: '#FFFBEB', // 米白色，背景色
+                        dark: '#7C2D12', // 深棕色，文字和强调
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral text-dark antialiased">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-custom bg-transparent">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <i class="fa fa-apple text-primary text-3xl"></i>
+                <span class="text-2xl font-bold text-white text-shadow-lg">甜杏园</span>
+            </a>
+
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-white hover:text-primary transition-custom font-medium">首页</a>
+                <a href="#products" class="text-white hover:text-primary transition-custom font-medium">杏子品种</a>
+                <a href="#features" class="text-white hover:text-primary transition-custom font-medium">产品特点</a>
+                <a href="#testimonials" class="text-white hover:text-primary transition-custom font-medium">顾客评价</a>
+                <a href="#order" class="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded-full transition-custom font-medium">立即购买</a>
+            </nav>
+
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden bg-white shadow-lg absolute w-full left-0 top-full transform -translate-y-full opacity-0 transition-custom pointer-events-none">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#home" class="text-dark hover:text-primary transition-custom font-medium py-2">首页</a>
+                <a href="#products" class="text-dark hover:text-primary transition-custom font-medium py-2">杏子品种</a>
+                <a href="#features" class="text-dark hover:text-primary transition-custom font-medium py-2">产品特点</a>
+                <a href="#testimonials" class="text-dark hover:text-primary transition-custom font-medium py-2">顾客评价</a>
+                <a href="#order" class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-full transition-custom font-medium text-center">立即购买</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/id/1080/1920/1080" alt="杏子园风光" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/50"></div>
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,6vw,5rem)] font-bold text-white mb-6 leading-tight text-shadow-lg animate-[fadeIn_1s_ease-in-out]">
+                来自大自然的<br>甜蜜馈赠
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.5rem)] text-white/90 mb-10 max-w-2xl mx-auto text-shadow animate-[fadeIn_1.5s_ease-in-out]">
+                当季新鲜采摘，从果园直达您家，每一颗杏子都饱含阳光与雨露的滋养
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 animate-[fadeIn_2s_ease-in-out]">
+                <a href="#order" class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full transition-custom font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    立即购买
+                </a>
+                <a href="#products" class="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white px-8 py-4 rounded-full transition-custom font-semibold text-lg border border-white/40 transform hover:-translate-y-1">
+                    了解品种
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <a href="#about" class="text-white/80 hover:text-white transition-custom">
+                <i class="fa fa-angle-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
